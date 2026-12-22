@@ -1,0 +1,19 @@
+services:
+  backend-api:
+    build: ./backend
+    container_name: netshield_backend
+    ports:
+      - "8000:8000"         # FastAPI API
+      - "5354:5353/udp"     # Host port 5354 mapped to Container port 5353
+    restart: always
+    environment:
+      - PYTHONUNBUFFERED=1
+
+  frontend-dashboard:
+    build: ./frontend
+    container_name: netshield_frontend
+    ports:
+      - "3000:80"           # Host port 3000 mapped to Container port 80
+    depends_on:
+      - backend-api
+    restart: always
